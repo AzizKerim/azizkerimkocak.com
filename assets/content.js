@@ -1072,83 +1072,160 @@ window.SITE = {
         "mobile"
       ],
       "genre": "Idle mobile game",
-      "role": "Game Designer",
-      "cover": "assets/img/isle-survival.webp",
-      "wide": "assets/img/isle-survival-wide.webp",
+      "role": "Game Designer, design lead",
+      "cover": "assets/img/isle-hero.webp",
+      "wide": "assets/img/isle-wide.webp",
       "featured": 2,
-      "blurb": "Economy, core loop, progression, LiveOps and monetization for an idle island-survival game.",
+      "blurb": "I lead the design of an idle island game: an order-driven economy, camp progression, onboarding and the LiveOps features that bring players back.",
       "body": [
         [
           "p",
-          "An island survival adventure where players start from nothing and mine ore; the more they mine, the more they upgrade. A small story runs underneath: something is wrong with the island, and progress reveals what. Players meet a set of small, related systems along the way."
+          "Isle Survival: Land Builder is an idle island game, live on Google Play. Players roam a small island, mine ore that spawns around them and sell it to customers to level up their camp and unlock new worlds. Inspired by idle collection games like Pocket Land, it swaps farming for a more tactile mining loop. I lead its design: the GDD, the economy, onboarding and the roadmap in Linear, working with a developer, a 2D artist and an animator."
         ],
         [
           "gallery",
           [
             [
               "assets/img/isle-start.webp",
-              "Starting island"
+              "A fresh island"
             ],
             [
-              "assets/img/isle-world-candy.webp",
-              "Candy world"
+              "assets/img/isle-mid.webp",
+              "Mid game"
             ],
             [
-              "assets/img/isle-world-crystal.webp",
-              "Crystal world"
+              "assets/img/isle-house.webp",
+              "Camp level 4"
             ]
           ],
           "phone"
         ],
         [
-          "ul",
-          [
-            "Base stats upgraded through the inventory and through a skill path.",
-            "Daily, weekly and lifetime achievements and tasks.",
-            "IAP boosters and well-placed rewarded ads."
-          ]
-        ],
-        [
           "h",
-          "What I designed"
-        ],
-        [
-          "p",
-          "I designed and balanced the economy, core loop, progression, monetization and overall player experience."
-        ],
-        [
-          "ul",
-          [
-            "Economy and systems balancing",
-            "Core gameplay loop",
-            "Progression and meta systems",
-            "LiveOps features",
-            "Monetization and IAP",
-            "Feature specs and documentation",
-            "Data-driven balancing and iteration",
-            "UX flow and player journey"
-          ]
-        ],
-        [
-          "h",
-          "From the design docs"
+          "Core loop"
         ],
         [
           "img",
-          "assets/img/isle-upgrades.webp",
-          "Character upgrade table: unlock level, cost and effect for each upgrade."
+          "assets/img/isle-loop.webp",
+          "Mine, fill orders, earn coins and XP, upgrade, then level the camp to raise every limit."
+        ],
+        [
+          "h",
+          "An economy built on orders"
+        ],
+        [
+          "p",
+          "Customers ask for specific ores in set amounts. Each completed order pays coins and XP and fills the camp bar. A golden order pays double, and the last order of a level is sized to finish the bar and clear the inventory, so every level ends on a clean win."
+        ],
+        [
+          "p",
+          "Upgrades stay simple on purpose: players only raise how many chunks an ore drops, and the camp level caps how far they can go. Levelling the camp lifts those caps, changes how the camp looks and grants a reward chest."
+        ],
+        [
+          "img",
+          "assets/img/isle-gdd.webp",
+          "Feature cards for ore upgrades, the order system and camp progression."
+        ],
+        [
+          "h",
+          "Onboarding and story"
+        ],
+        [
+          "p",
+          "Tutorial tasks introduce one system at a time: selling, upgrades, the character and the inventory. A light story runs alongside them: players notice that something is wrong with the island and, at set levels, the camera cuts to a portal that slowly comes alive."
+        ],
+        [
+          "gallery",
+          [
+            [
+              "assets/img/isle-tutorial.webp",
+              "First tutorial step"
+            ],
+            [
+              "assets/img/isle-upgrades.webp",
+              "Character upgrades"
+            ],
+            [
+              "assets/img/isle-bridge.webp",
+              "The bridge to new land"
+            ]
+          ],
+          "phone"
+        ],
+        [
+          "h",
+          "Retention and LiveOps"
+        ],
+        [
+          "p",
+          "Later iterations added reasons to return every day: daily login rewards, tasks, a timed reward island, the Isle Pass with free and premium tracks, and the Special Order, a rare big shipment that takes over the whole order board."
+        ],
+        [
+          "img",
+          "assets/img/isle-features.webp",
+          "Isle Pass, new worlds, the Special Order and a story beat from the GDD."
         ],
         [
           "img",
           "assets/img/isle-production.webp",
           "Production building spec: rules, completion flow and UI states."
+        ],
+        [
+          "h",
+          "Production"
+        ],
+        [
+          "p",
+          "The game shipped in five iterations, each a group of features planned and tracked in Linear: first release, monetization (interstitials, No Ads and a rate-us prompt), the production building, retention features, then new ore rarities."
+        ],
+        [
+          "img",
+          "assets/img/isle-roadmap.webp",
+          "Five iterations from first release to new rarities."
+        ],
+        [
+          "h",
+          "Results"
+        ],
+        [
+          "ul",
+          [
+            "Live on Google Play with 5K+ downloads.",
+            "Five iterations shipped, 275 of 276 planned tasks done.",
+            "A reusable order-and-camp structure that new worlds plug into."
+          ]
         ]
       ],
       "tags": [
-        "Economy",
+        "Order economy",
         "Progression",
         "LiveOps",
-        "IAP"
+        "Monetization"
+      ],
+      "studio": "VIVUGA",
+      "metric": [
+        "5K+",
+        "Google Play downloads, five iterations shipped"
+      ],
+      "stats": [
+        [
+          "5K+",
+          "Google Play downloads"
+        ],
+        [
+          "5",
+          "iterations shipped"
+        ],
+        [
+          "275",
+          "tasks completed in Linear"
+        ]
+      ],
+      "links": [
+        [
+          "Google Play",
+          "https://play.google.com/store/apps/details?id=com.vivuga.islemineridle"
+        ]
       ]
     },
     {
