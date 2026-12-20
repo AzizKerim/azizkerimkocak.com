@@ -86,6 +86,9 @@ const SI = {
   wave: '<path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0"/>'
 };
 const HI = {
+  works: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 20h10M9 9l2 2-2 2M13 13h3"/>',
+  ai: '<path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M10 10h4v4h-4z"/>',
+  me: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   skills: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
   tools: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/>',
   langs: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
@@ -103,6 +106,10 @@ function marquee(items, speed) {
   return `<div class="marquee" style="--dur:${speed}s"><ul class="track">${row}</ul><ul class="track dup" aria-hidden="true">${row}</ul></div>`;
 }
 
+function tiles(items) {
+  return `<ul class="tiles">${items.map(([l, k]) => `<li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${SI[k] || ''}</svg></span><span class="lbl">${esc(l)}</span></li>`).join('')}</ul>`;
+}
+
 function feature(p) {
   return `<a class="feat" href="#p-${p.slug}">
     <span class="feat-img"><img src="${esc(p.wide || p.cover)}" alt=""></span>
@@ -115,13 +122,13 @@ function feature(p) {
     </span></a>`;
 }
 
-function contact() {
-  return `<p class="cta">
+function contact(extra) {
+  return `<div class="cta${extra ? ' ' + extra : ''}">
     <button type="button" class="btn main" data-reveal="mail">${IC.mail}<span>${esc(t('btn.email'))}</span></button>
-    ${S.phone ? `<button type="button" class="btn" data-reveal="phone">${IC.phone}<span>${esc(t('btn.phone'))}</span></button>` : ''}
-    ${S.linkedin ? `<a class="btn" href="${esc(S.linkedin)}" target="_blank" rel="noopener">${IC.linkedin}<span>${esc(t('btn.linkedin'))}</span></a>` : ''}
-    ${S.resume ? `<a class="btn" href="${esc(S.resume)}" target="_blank" rel="noopener">${IC.doc}<span>${esc(t('btn.resume'))}</span></a>` : ''}
-  </p>`;
+    <button type="button" class="btn" data-reveal="phone">${IC.phone}<span>${esc(t('btn.phone'))}</span></button>
+    <a class="btn" href="${esc(S.linkedin)}" target="_blank" rel="noopener">${IC.linkedin}<span>${esc(t('btn.linkedin'))}</span></a>
+    <a class="btn" href="${esc(S.resume)}" target="_blank" rel="noopener">${IC.doc}<span>${esc(t('btn.resume'))}</span></a>
+  </div>`;
 }
 
 const pages = {
@@ -144,19 +151,19 @@ const pages = {
           <span class="big">${esc(h.big)}</span>
           <span class="what">${h.link ? `<a href="#${h.link}">${esc(hl(h, i))}</a>` : esc(hl(h, i))}</span></li>`).join('')}</ol></section>
       <div class="wrap-w">
-      <section class="sec"><h2 class="h2">${esc(t('about.selected'))}</h2>
+      <section class="sec"><h2 class="h2">${hico('works')}${esc(t('about.selected'))}</h2>
         <div class="feats">${feat.map(feature).join('')}</div>
         <p class="after"><a class="more" href="#projects">${esc(t('about.all'))}</a></p>
       </section>
-      <section class="sec ai">
-        <div><h2 class="h2">${esc(t('ai.title'))}</h2><p class="lede">${esc(t('ai.lede'))}</p></div>
+      <section class="sec"><h2 class="h2">${hico('ai')}${esc(t('ai.title'))}</h2><div class="ai">
+        <div><p class="lede">${esc(t('ai.lede'))}</p></div>
         <ul class="ai-list">${[1, 2, 3].map(i => `<li><strong>${esc(t('ai.h' + i))}</strong><span>${esc(t('ai.p' + i))}</span></li>`).join('')}</ul>
-      </section>
+      </div></section>
       <section class="sec story">
-        <h2 class="h2">${esc(t('about.me'))}</h2>
+        <h2 class="h2">${hico('me')}${esc(t('about.me'))}</h2>
         <div class="story-body"><p>${esc(t('about.p2'))}</p><p>${esc(t('about.p3'))}</p></div>
       </section>
-      <section class="sec"><h2 class="h2">${hico('skills')}${esc(t('about.skills'))}</h2>${marquee(S.skills, 60)}</section>
+      <section class="sec"><h2 class="h2">${hico('skills')}${esc(t('about.skills'))}</h2>${tiles(S.skills)}</section>
       <section class="sec"><h2 class="h2 with-note"><span class="hh">${hico('tools')}${esc(t('about.tools'))}</span><span class="quiet">${esc(t('about.quick'))}</span></h2>${marquee(S.tools, 50)}</section>
       <section class="sec two-col">
         <div><h2 class="h2">${hico('langs')}${esc(t('about.langs'))}</h2><ul class="plain langlist">${S.languages.map(([l, v]) => `<li><span class="flag" aria-hidden="true">${FLAG[l] || ''}</span><span><strong>${esc(t('lang.' + l))}</strong>, ${esc(t('lv.' + v))}</span></li>`).join('')}</ul></div>
@@ -179,7 +186,6 @@ const pages = {
         ${tags(e.tags)}
         ${e.project ? `<p class="after"><a class="more" href="#${e.project}">${esc(t('exp.project'))}</a></p>` : ''}
       </li>`).join('')}</ol>
-      ${contact()}
     </div>`;
   },
 
@@ -252,6 +258,7 @@ function render() {
   else if (pages[h] && !['project', 'write'].includes(h)) html = pages[h]();
   if (html === null) { html = pages.about(); nav = 'about'; }
   view.innerHTML = html;
+  const fc = document.getElementById('foot-cta'); if (fc) fc.innerHTML = contact('foot-btns');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) view.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
   document.querySelectorAll('.nav [data-route]').forEach(a => {
     if (a.dataset.route === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -285,7 +292,8 @@ document.addEventListener('click', e => {
     const mail = rv.dataset.reveal === 'mail', val = mail ? S.email : S.phone;
     const el = document.createElement('a');
     el.className = rv.className; el.href = (mail ? 'mailto:' : 'tel:') + val.replace(/\s/g, '');
-    el.innerHTML = (mail ? IC.mail : IC.phone) + `<span>${esc(val)}</span>`;
+    el.classList.add('shown'); el.title = val;
+    el.innerHTML = mail ? `<span class="rv two">${esc(val.split('@')[0])}<br>@${esc(val.split('@')[1])}</span>` : `<span class="rv">${esc(val)}</span>`;
     rv.replaceWith(el); el.focus();
     return;
   }

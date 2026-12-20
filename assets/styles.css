@@ -278,9 +278,6 @@ main>.wrap,main>.wrap-w{padding-top:56px}
 
 /* v6 */
 .hero .title.motto{font-size:clamp(32px,4.2vw,52px)}
-.cta .btn[data-reveal],.cta a.btn[href^="mailto"],.cta a.btn[href^="tel"]{justify-content:flex-start;overflow:hidden;white-space:nowrap}
-.cta [data-reveal=mail],.cta a.btn[href^="mailto"]{width:286px}
-.cta [data-reveal=phone],.cta a.btn[href^="tel"]{width:196px}
 .cta .btn span{overflow:hidden;text-overflow:ellipsis}
 .h2{display:flex;align-items:center;gap:12px}
 .with-note .hh{display:inline-flex;align-items:center;gap:12px}
@@ -313,3 +310,25 @@ html[lang=tr] .hero .title.motto{--mf:7.4cqi}
 .vids figcaption{font-size:13.5px;color:var(--mute);margin-top:6px}
 .aud audio{width:100%;max-width:460px}
 @media(max-width:560px){.gal{grid-template-columns:1fr}.gal-phone{grid-template-columns:repeat(min(var(--n),2),minmax(0,1fr))}.vids{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
+
+/* v9: equal contact buttons, section rhythm, static skill tiles */
+.cta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:640px}
+.cta .btn{justify-content:center;padding:0 10px;min-width:0;height:46px;white-space:nowrap;overflow:hidden}
+.cta .btn span{overflow:hidden;text-overflow:ellipsis}
+.cta .btn.shown{gap:6px}
+.cta .rv{font-size:13.5px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.cta .rv.two{white-space:normal;font-size:12.5px;line-height:1.15;text-align:center;overflow:visible}
+@media(max-width:680px){.cta{grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px}}
+.wrap-w>.sec{padding-top:56px;margin-top:56px;border-top:1px solid var(--rule)}
+.wrap-w>.sec:first-child{border-top:0;margin-top:72px;padding-top:0}
+.story{display:block}
+.story-body{max-width:760px;columns:2;column-gap:40px}
+.story-body p{break-inside:avoid;margin-top:0}
+@media(max-width:760px){.story-body{columns:1}}
+.tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.tiles li{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 10px;border:1px solid var(--rule);border-radius:14px;text-align:center}
+.tiles .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--acc-soft);color:var(--acc)}
+.tiles svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tiles .lbl{font-size:13.5px;font-weight:600;line-height:1.25}
+#foot-cta .cta{margin:0 0 18px}
+@media(min-width:861px) and (max-width:1180px){.hero .cta{grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px}}
