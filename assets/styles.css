@@ -318,7 +318,8 @@ html[lang=tr] .hero .title.motto{--mf:7.4cqi}
 .cta .btn{justify-content:center;padding:0 10px;min-width:0;height:46px;white-space:nowrap;overflow:hidden}
 .cta .btn span{overflow:hidden;text-overflow:ellipsis}
 .cta .btn.shown{gap:6px}
-.cta .rv{font-size:13.5px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.cta .rv{font-size:12.5px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow:visible;text-overflow:clip}
+.cta .btn.shown{padding-left:6px;padding-right:6px}
 .cta .rv.two{white-space:normal;font-size:12.5px;line-height:1.15;text-align:center;overflow:visible}
 @media(max-width:680px){.cta{grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px}}
 .wrap-w>.sec{padding-top:56px;margin-top:56px;border-top:1px solid var(--rule)}
