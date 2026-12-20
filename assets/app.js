@@ -313,3 +313,33 @@ document.getElementById('year').textContent = Math.max(2027, new Date().getFullY
 applyLang();
 render();
 }
+
+/* Wireframe d20 in the nav */
+(function(){
+  const c=document.getElementById('d20'); if(!c) return;
+  const x=c.getContext('2d'), P=(1+Math.sqrt(5))/2, V=[];
+  for(const a of [-1,1]) for(const b of [-1,1]){V.push([0,a,b*P],[a,b*P,0],[b*P,0,a]);}
+  const E=[]; for(let i=0;i<12;i++) for(let j=i+1;j<12;j++){const d=V[i].map((v,k)=>v-V[j][k]); if(Math.abs(d[0]*d[0]+d[1]*d[1]+d[2]*d[2]-4)<1e-6) E.push([i,j]);}
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t=0.6, speed=1, target=1, last=0, size=0, col='';
+  const link=c.parentElement;
+  link.addEventListener('mouseenter',()=>target=7); link.addEventListener('mouseleave',()=>target=1);
+  link.addEventListener('focus',()=>target=7); link.addEventListener('blur',()=>target=1);
+  function draw(now){
+    const dt=last?Math.min(now-last,50)/1000:0; last=now;
+    speed+=(target-speed)*Math.min(1,dt*4); t+=dt*0.45*speed;
+    const w=c.clientWidth||36, dpr=Math.min(devicePixelRatio||1,3), px=Math.round(w*dpr);
+    if(px!==size){c.width=c.height=px; size=px;}
+    col=getComputedStyle(link).color;
+    x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,w,w);
+    const ay=t, ax=0.5+Math.sin(t*0.37)*0.25, cy=Math.cos(ay), sy=Math.sin(ay), cx=Math.cos(ax), sx=Math.sin(ax);
+    const s=w/2/1.95, R=V.map(([a,b,d])=>{const X=a*cy+d*sy, Z=-a*sy+d*cy, Y=b*cx-Z*sx, Z2=b*sx+Z*cx; return [w/2+X*s,w/2+Y*s,Z2];});
+    x.strokeStyle=col; x.lineWidth=1.1; x.lineJoin='round';
+    for(const [i,j] of E){const z=(R[i][2]+R[j][2])/2; x.globalAlpha=0.28+0.72*(z+P)/(2*P); x.beginPath(); x.moveTo(R[i][0],R[i][1]); x.lineTo(R[j][0],R[j][1]); x.stroke();}
+    x.globalAlpha=1;
+    if(!still||speed>1.05||target>1) requestAnimationFrame(draw); else last=0;
+  }
+  requestAnimationFrame(draw);
+  if(still){link.addEventListener('mouseenter',()=>requestAnimationFrame(draw));}
+  new MutationObserver(()=>{if(still) requestAnimationFrame(draw);}).observe(document.documentElement,{attributes:true});
+})();
