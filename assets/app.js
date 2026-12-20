@@ -137,7 +137,7 @@ const pages = {
     const hl = (h, i) => D[lang]['hl.' + i] || h.text;
     return `<section class="hero"><div class="hero-in">
         <div class="hero-text">
-          <p class="who"><img class="face" src="assets/img/profile.webp" alt="" width="56" height="56"><span><b>${esc(S.name)}</b><span class="loc">${IC.pin}${esc(t('about.loc'))}</span></span></p>
+          <p class="who"><img class="face" src="assets/img/profile.webp" alt="" width="96" height="96"><span><b>${esc(S.name)}</b><span class="loc">${IC.pin}${esc(t('about.loc'))}</span></span></p>
           <h1 class="title motto">${t('about.sign')}</h1>
           <p class="role">${esc(t('about.role'))}</p>
           <p class="lede">${esc(t('about.lede'))}</p>

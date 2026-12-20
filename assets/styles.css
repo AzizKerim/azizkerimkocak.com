@@ -178,8 +178,9 @@ main>.wrap,main>.wrap-w{padding-top:56px}
 
 .hero{border-bottom:1px solid var(--rule);background:radial-gradient(120% 90% at 85% 10%,var(--acc-soft),transparent 60%)}
 .hero-in{max-width:var(--ww);margin:0 auto;padding:56px 24px 52px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center}
-.who{display:flex;align-items:center;gap:12px;font-weight:600;margin:0 0 22px}
-.who .face{width:60px;height:60px;border-radius:50%}
+.who{display:flex;align-items:center;gap:18px;font-weight:600;margin:0 0 22px}
+.who .face{width:96px;height:96px;border-radius:50%;box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--rule)}
+@media(max-width:480px){.who .face{width:80px;height:80px}}
 .hero .title{font-size:clamp(34px,4.6vw,56px);line-height:1.04;letter-spacing:-.03em;margin:0 0 16px}
 .hero .role{font-size:17px;font-weight:600;color:var(--acc);margin:0 0 16px}
 .hero .lede{font-size:17.5px;margin:0}
@@ -247,7 +248,7 @@ main>.wrap,main>.wrap-w{padding-top:56px}
 .cta{gap:8px}
 .who{align-items:center}
 .who>span{display:grid;gap:2px}
-.who b{font-weight:600}
+.who b{font-weight:650;font-size:20px}
 .loc{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:500;color:var(--mute)}
 .loc svg{width:15px;height:15px;fill:none;stroke:var(--acc);stroke-width:2}
 .mosaic{grid-template-columns:.85fr 1.25fr;grid-template-rows:1fr 1fr}
