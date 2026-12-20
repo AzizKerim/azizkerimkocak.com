@@ -323,6 +323,23 @@ render();
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let t=0.6, speed=1, target=1, last=0, size=0, col='';
   const link=c.parentElement;
+  let rolling=0;
+  link.addEventListener('click',e=>{
+    const h=decodeURIComponent(location.hash.slice(1))||'about';
+    if(h!=='about') return;
+    e.preventDefault(); e.stopPropagation();
+    if(scrollY>40) scrollTo({top:0,behavior:'smooth'});
+    if(!still){speed=26; requestAnimationFrame(draw);}
+    const n=1+Math.floor(Math.random()*20), id=++rolling;
+    setTimeout(()=>{
+      if(id!==rolling) return;
+      const r=c.getBoundingClientRect(), el=document.createElement('span');
+      el.className='roll'+(n===20?' crit':''); el.textContent=n===20?'20!':String(n);
+      el.style.left=(r.left-4)+'px'; el.style.top=(r.top+r.height/2)+'px';
+      if(r.left<28){el.style.left=(r.left+r.width/2)+'px'; el.style.top=(r.bottom+2)+'px'; el.classList.add('below');}
+      document.body.appendChild(el); setTimeout(()=>el.remove(),1100);
+    },still?0:320);
+  });
   link.addEventListener('mouseenter',()=>target=7); link.addEventListener('mouseleave',()=>target=1);
   link.addEventListener('focus',()=>target=7); link.addEventListener('blur',()=>target=1);
   function draw(now){
