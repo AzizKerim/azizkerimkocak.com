@@ -164,7 +164,7 @@ const pages = {
         <div class="story-body"><p>${esc(t('about.p2'))}</p><p>${esc(t('about.p3'))}</p></div>
       </section>
       <section class="sec"><h2 class="h2">${hico('skills')}${esc(t('about.skills'))}</h2>${tiles(S.skills)}</section>
-      <section class="sec"><h2 class="h2 with-note"><span class="hh">${hico('tools')}${esc(t('about.tools'))}</span><span class="quiet">${esc(t('about.quick'))}</span></h2>${marquee(S.tools, 50)}</section>
+      <section class="sec"><h2 class="h2 with-note"><span class="hh">${hico('tools')}${esc(t('about.tools'))}</span><span class="quiet">${esc(t('about.quick'))}</span></h2>${tiles(S.tools)}</section>
       <section class="sec two-col">
         <div><h2 class="h2">${hico('langs')}${esc(t('about.langs'))}</h2><ul class="plain langlist">${S.languages.map(([l, v]) => `<li><span class="flag" aria-hidden="true">${FLAG[l] || ''}</span><span><strong>${esc(t('lang.' + l))}</strong>, ${esc(t('lv.' + v))}</span></li>`).join('')}</ul></div>
         <div><h2 class="h2">${hico('outside')}${esc(t('about.outside'))}</h2><p>${esc(t('about.outsideText'))}</p></div>
@@ -309,7 +309,7 @@ document.addEventListener('click', e => {
 });
 
 addEventListener('hashchange', () => { render(); scrollTo(0, 0); view.focus({ preventScroll: true }); });
-document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('year').textContent = Math.max(2027, new Date().getFullYear());
 applyLang();
 render();
 }

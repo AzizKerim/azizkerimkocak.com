@@ -11,7 +11,7 @@ window.SITE = {
     [
       "assets/img/isle-survival.webp",
       "Isle Survival",
-      "2026",
+      "2027",
       "p-isle-survival"
     ],
     [
@@ -878,7 +878,7 @@ window.SITE = {
     {
       "slug": "isle-survival",
       "title": "Isle Survival: Land Builder",
-      "year": "2026",
+      "year": "2027",
       "kind": [
         "mobile"
       ],
