@@ -9,10 +9,10 @@ window.SITE = {
   "location": "Paris, France",
   "mosaic": [
     [
-      "assets/img/isle-survival.webp",
-      "Isle Survival",
-      "2027",
-      "p-isle-survival"
+      "assets/img/iam-gameplay.webp",
+      "Idle Asteroid Miner",
+      "2026",
+      "p-idle-asteroid-miner"
     ],
     [
       "assets/img/ravendawn-lava.webp",
@@ -58,7 +58,8 @@ window.SITE = {
     },
     {
       "big": "~45%",
-      "text": "Day-1 retention on Idle Asteroid Miner, an idle game I designed at VIVUGA (~8% on Day 7)"
+      "text": "Day-1 retention on Idle Asteroid Miner, an idle game I designed at VIVUGA (~8% on Day 7)",
+      "link": "idle-asteroid-miner"
     }
   ],
   "skills": [
@@ -215,7 +216,8 @@ window.SITE = {
         "A/B testing",
         "AI tools",
         "ASO"
-      ]
+      ],
+      "project": "idle-asteroid-miner"
     },
     {
       "company": "Naphora Game Group",
@@ -325,7 +327,7 @@ window.SITE = {
       "role": "Game Designer",
       "cover": "assets/img/ravendawn.webp",
       "wide": "assets/img/ravendawn-cave.webp",
-      "featured": 3,
+      "featured": 4,
       "metric": [
         "20K",
         "concurrent players at launch"
@@ -585,7 +587,7 @@ window.SITE = {
       "role": "Lead Game Designer",
       "cover": "assets/img/battleswipe.webp",
       "wide": "assets/img/battleswipe-modes.webp",
-      "featured": 2,
+      "featured": 3,
       "metric": [
         "4× playtime",
         "and nearly doubled Day-1 retention, in three months"
@@ -729,7 +731,7 @@ window.SITE = {
       "role": "Product Manager & Game Designer",
       "cover": "assets/img/go-to-heaven.webp",
       "wide": "assets/img/hypercasuals-wide.webp",
-      "featured": 4,
+      "featured": 5,
       "headline": "Go To Heaven and 300+ hypercasual prototypes",
       "metric": [
         "#2",
@@ -876,6 +878,193 @@ window.SITE = {
       ]
     },
     {
+      "slug": "idle-asteroid-miner",
+      "title": "Idle Asteroid Miner",
+      "year": "2026",
+      "kind": [
+        "mobile"
+      ],
+      "genre": "Idle mobile game",
+      "studio": "VIVUGA",
+      "role": "Game Designer, design lead",
+      "cover": "assets/img/iam-hero.webp",
+      "wide": "assets/img/iam-wide.webp",
+      "metric": [
+        "~45%",
+        "Day-1 retention, ~8% on Day 7"
+      ],
+      "blurb": "I lead the design of an idle space-mining game: the core loop, a boss that gates every system, the economy in Sheets and the roadmap in Linear.",
+      "stats": [
+        [
+          "~45%",
+          "Day-1 retention"
+        ],
+        [
+          "~8%",
+          "Day-7 retention"
+        ],
+        [
+          "2,700+",
+          "tasks shipped in Linear"
+        ]
+      ],
+      "links": [
+        [
+          "Google Play",
+          "https://play.google.com/store/apps/details?id=com.vivuga.asteroidmineridle"
+        ]
+      ],
+      "tags": [
+        "Core loop",
+        "Progression",
+        "Economy",
+        "Production"
+      ],
+      "body": [
+        [
+          "p",
+          "Idle Asteroid Miner (working title: Project Black Hole) is an idle space-mining game, live on Google Play. Players break asteroids around a black hole, refine ore into bars and push through sectors, zones and galaxies. I lead its design: I wrote the GDD, built the economy in Sheets and run the roadmap in Linear with a developer, a 2D artist and an animator."
+        ],
+        [
+          "gallery",
+          [
+            [
+              "assets/img/iam-gameplay.webp",
+              "Mining around the black hole"
+            ],
+            [
+              "assets/img/iam-research.webp",
+              "Research tree"
+            ],
+            [
+              "assets/img/iam-upgrades.webp",
+              "Galaxy upgrades"
+            ]
+          ],
+          "phone"
+        ],
+        [
+          "h",
+          "Starting from a reference"
+        ],
+        [
+          "p",
+          "The project began with market research on Idle Obelisk Miner (500K+ downloads, $5M+ revenue). I mapped its core loop and side systems screen by screen, then planned our version: a more charming first minute, a modern UI and an Asteroid of Chaos in place of the obelisk."
+        ],
+        [
+          "img",
+          "assets/img/iam-reference.webp",
+          "The reference game (top) and our adaptation (bottom), system by system."
+        ],
+        [
+          "h",
+          "Core loop"
+        ],
+        [
+          "img",
+          "assets/img/iam-loop.webp",
+          "Mine, refine, upgrade, clear the sector, then feed the black hole and prestige."
+        ],
+        [
+          "h",
+          "One boss that gates everything"
+        ],
+        [
+          "p",
+          "Instead of unlocking systems by level, every new system sits behind an Asteroid of Chaos level. Its health grows 2.8× per level and its armor sets a minimum damage to attack it, so players can retry as often as they like but have to grow their economy to win."
+        ],
+        [
+          "img",
+          "assets/img/iam-aoc.webp",
+          "Unlock ladder from AoC 1 to AoC 12, with the boss health curve."
+        ],
+        [
+          "h",
+          "Design documents"
+        ],
+        [
+          "p",
+          "Every feature has a card on a 100-card Miro board: an overview, its rules, every UI state and the art it needs, tagged with who builds it."
+        ],
+        [
+          "img",
+          "assets/img/iam-gdd.webp",
+          "Feature cards for Research, the Asteroid of Chaos and the craft menu."
+        ],
+        [
+          "gallery",
+          [
+            [
+              "assets/img/iam-spec-nav.webp",
+              "Navigation menu spec"
+            ],
+            [
+              "assets/img/iam-spec-bridge.webp",
+              "Galaxy Bridge reward panel spec"
+            ]
+          ]
+        ],
+        [
+          "img",
+          "assets/img/iam-screens.webp",
+          "Every screen of the first release, mapped by flow."
+        ],
+        [
+          "h",
+          "Economy and balancing"
+        ],
+        [
+          "p",
+          "Each system has its own sheet: levels and prestige, 63 ores across four galaxies, 10 bombs, drones, relics, an 80-node research tree, a 55-skill path, cards and the Galaxy Bridge. Formulas live in the sheets, so numbers can be tuned without touching code."
+        ],
+        [
+          "img",
+          "assets/img/iam-curve.webp",
+          "Player experience curve and the level sheet it comes from."
+        ],
+        [
+          "gallery",
+          [
+            [
+              "assets/img/iam-skillpath.webp",
+              "Skill path"
+            ],
+            [
+              "assets/img/iam-endgame.webp",
+              "Late game with drones"
+            ]
+          ],
+          "phone"
+        ],
+        [
+          "h",
+          "Production"
+        ],
+        [
+          "p",
+          "I run the project in Linear: weekly updates, milestone planning and task assignment across development, 2D art and animation. Recent updates added a daily Golden Roll reward and a full bomb overhaul."
+        ],
+        [
+          "img",
+          "assets/img/iam-roadmap.webp",
+          "Milestones from first release to the current balance pass."
+        ],
+        [
+          "h",
+          "Results"
+        ],
+        [
+          "ul",
+          [
+            "Around 45% Day-1 and 8% Day-7 retention.",
+            "No forced ads: monetization through IAP, chests and optional rewarded ads.",
+            "Live on Google Play, with a new update every few weeks."
+          ]
+        ]
+      ],
+      "featured": 1
+    },
+    {
       "slug": "isle-survival",
       "title": "Isle Survival: Land Builder",
       "year": "2027",
@@ -886,7 +1075,7 @@ window.SITE = {
       "role": "Game Designer",
       "cover": "assets/img/isle-survival.webp",
       "wide": "assets/img/isle-survival-wide.webp",
-      "featured": 1,
+      "featured": 2,
       "blurb": "Economy, core loop, progression, LiveOps and monetization for an idle island-survival game.",
       "body": [
         [
