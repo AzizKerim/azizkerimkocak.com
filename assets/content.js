@@ -9,7 +9,7 @@ window.SITE = {
   "location": "Paris, France",
   "mosaic": [
     [
-      "assets/img/iam-gameplay.webp",
+      "assets/img/iam-tile.webp",
       "Idle Asteroid Miner",
       "2026",
       "p-idle-asteroid-miner"
